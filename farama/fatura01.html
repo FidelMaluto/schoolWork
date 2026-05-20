@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emissão de Fatura</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px;
+            background: #ccc; 
+        }
+        .container { 
+            max-width: 600px; 
+            margin: auto;
+            text-align: center; 
+        }
+        .container input{
+            border: none;
+            padding: 8px;
+            border-radius: 3px;
+        }
+        form label{
+            display: block;
+            margin-left: 5rem 2rem;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px; 
+        }
+        button{
+            width: 20px;
+            border: none;
+            
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 8px; 
+            text-align: left; }
+        th { 
+            background-color: #f4f4f4; 
+        }
+        .total { 
+            font-size: 18px; font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+    <body>
+        <nav class="fatura">
+            <nav class="dados" id="dados">
+                <h2>---- Farmácia Turma B ----</h2>
+                <label for="eminente">Nome do Eminente:</label>
+                <input type="text" id="eminente" required>
+                <label for="comprador">Recebemos de:</label>
+                <input type="text" id="comprador" required>
+                <label for="produte">Produto:</label>
+                <input type="text" id="produte" required>
+                <label for="quantite">Quantidade:</label>
+                <input type="number" name="number" id="quantite" required>
+                <label for="valor">Preço Unitário:</label>
+                <input type="number" name="number" id="valor">
+                <button onclick="gerarF()" class="btn">Gerar Fatura</button>
+            </nav>
+            <nav class="gerarfatura" style="display: none;" id="gerarfatura">
+                <h2>---- Farmácia Turma B ----</h2>
+                <hr style="margin-top: -2vh;">
+                <h3>Emitente --- <span id="recibo_eminente"></span></h3>
+                <label for="#">Comprador:<span id="recibo_comprador"></span></label>
+                <label for="#">Produto:<span id="recibo_produte"></span></label>
+                <label for="#">Quantidade:<span id="recibo_quantite"></span></label>
+                <label for="#">Preço:<span id="recibo_valor"></span></label>
+                <label for="#">Data:<span id="recibo_data"></span></label>
+                <label for="#">Total:</label>
+                <hr>
+                <h5>FE SERVICES TACHNOLOGIES</h5>
+            </nav>
+            </nav>
+    </body>
+
+    <div class="container">
+        <h2>Emissão de Fatura</h2>
+        <form id="faturaForm">
+            <label>Nome do Cliente:</label>
+            <input type="text" id="cliente" required><br><br>
+
+            <label>CPF:</label>
+            <input type="text" id="cpf" required><br><br>
+            <button type="button" onclick="adicionarProduto()">Adicionar Produto</button>
+ 
+            <h3>Produtos</h3>
+            <table id="produtosTable">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Preço</th>
+                        <th>Total</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <h3 class="total">Total: R$ <span id="total">0.00</span></h3>
+            <button type="submit">Emitir Fatura</button>
+        </form>
+    </div>
+
+    <script>
+        let produtos = [];
+
+        function adicionarProduto() {
+            let produto = prompt("Nome do produto:");
+            let quantidade = parseInt(prompt("Quantidade:"));
+            let preco = parseFloat(prompt("Preço unitário:"));
+
+            if (produto && quantidade > 0 && preco > 0) {
+                let total = quantidade * preco;
+                produtos.push({ produto, quantidade, preco, total });
+
+                atualizarTabela();
+            } else {
+                alert("Dados inválidos!");
+            }
+        }
+
+        function atualizarTabela() {
+            let tbody = document.querySelector("#produtosTable tbody");
+            tbody.innerHTML = "";
+            let totalGeral = 0;
+
+            produtos.forEach((p, index) => {
+                totalGeral += p.total;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${p.produto}</td>
+                        <td>${p.quantidade}</td>
+                        <td>R$ ${p.preco.toFixed(2)}</td>
+                        <td>R$ ${p.total.toFixed(2)}</td>
+                        <td><button onclick="removerProduto(${index})">X</button></td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("total").innerText = totalGeral.toFixed(2);
+        }
+
+        function removerProduto(index) {
+            produtos.splice(index, 1);
+            atualizarTabela();
+        }
+
+        document.getElementById("faturaForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let cliente = document.getElementById("cliente").value;
+            let cpf = document.getElementById("cpf").value;
+            let total = document.getElementById("total").innerText;
+
+            fetch("salvar_fatura.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ cliente, cpf, total, produtos })
+            })
+            .then(response => response.text())
+            .then(data => {
+                alert("Fatura emitida com sucesso!");
+                window.location.reload();
+            })
+            .catch(error => console.error("Erro:", error));
+        });
+
+
+
+
+
+
+
+
+
+        function Bars(){
+    document.getElementById('bars').style="display: block;";
+};
+
+//CAMPO DOS MEDICAMENTOS
+function medicamento() {
+    //chamando o campo
+    document.getElementById('medicamento1').style="display: block;";
+    document.getElementById('usuario1').style="display: none;";
+    document.getElementById('fornecedor1').style="display: none;";
+    document.getElementById('cliente1').style="display: none;";
+    document.getElementById('Mains').style="display: none;";
+
+    //começar a edição
+    let medicamentos = JSON.parse(localStorage.getItem("medicamentos")) || [];
+    let tabela = document.getElementById("tabelaMedicamentos");
+    tabela.innerHTML = "";
+    medicamentos.forEach((med, index) => {
+        tabela.innerHTML += `<tr>
+            <td>${med.id}</td>
+            <td>${med.nome}</td>
+            <td>${med.quantidade}</td>
+            <td>${med.preco}</td>
+            <td>
+                <button onclick="editarMedicamento(${index})" class="btn">Editar</button>
+                <button onclick="removerMedicamento(${index})" class="btn">Excluir</button>
+            </td>
+        </tr>`;
+    });
+}
+ //ADICIONANDO OS MEDICAMENTOS NA TABELA E GUARDAR COM O LOCALSTORAGE
+function adicionarMedicamento() {
+    let id = document.getElementById("id").value;
+    let nome = document.getElementById("nome").value;
+    let quantidade = document.getElementById("quantidade").value;
+    let preco = document.getElementById("preco").value + 'kz';
+    if (id && nome && quantidade && preco) {
+        let medicamentos = JSON.parse(localStorage.getItem("medicamentos")) || [];
+        medicamentos.push({id, nome, quantidade, preco });
+        localStorage.setItem("medicamentos", JSON.stringify(medicamentos));
+        medicamento();
+
+        //Limpar os campos dos inputs
+        document.getElementById('id').value="";
+        document.getElementById('nome').value="";
+        document.getElementById('quantidade').value="";
+        document.getElementById('preco').value="";
+    }
+}
+ //REMOVENDO OS MEDICAMENTOS NA TABELA
+function removerMedicamento(index) {
+    let medicamentos = JSON.parse(localStorage.getItem("medicamentos"));
+    medicamentos.splice(index, 1);
+    localStorage.setItem("medicamentos", JSON.stringify(medicamentos));
+    medicamento();
+}
+ //EDITANDO OS MEDICAMENTOS NA TABELA E APLICAR NOVAMENTE O LOCALSTORAGE
+function editarMedicamento(index) {
+    let medicamentos = JSON.parse(localStorage.getItem("medicamentos"));
+    let novoId = prompt("Novo Id:", medicamentos[index].id);
+    let novoNome = prompt("Novo Nome:", medicamentos[index].nome);
+    let novaQuantidade = prompt("Nova Quantidade:", medicamentos[index].quantidade);
+    let novoPreco = prompt("Novo Preço:", medicamentos[index].preco);
+    if (novoId && novoNome && novaQuantidade && novoPreco) {
+        medicamentos[index] = {id: novoId, nome: novoNome, quantidade: novaQuantidade, preco: novoPreco};
+        localStorage.setItem("medicamentos", JSON.stringify(medicamentos));
+        medicamento();
+    }
+};
+
+//CAMPO DOS USUARIOS
+function usuario(){
+    document.getElementById('medicamento1').style="display: none;";
+    document.getElementById('usuario1').style="display: block;";
+    document.getElementById('fornecedor1').style="display: none;";
+    document.getElementById('cliente1').style="display: none;";
+    document.getElementById('Mains').style="display: none;";
+
+    //começar a edição
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    let tabela = document.getElementById("tabelaUsuario");
+    tabela.innerHTML = "";
+    usuarios.forEach((med, index) => {
+        tabela.innerHTML += `<tr>
+            <td>${med.idUsuario}</td>
+            <td>${med.FirstName}</td>
+            <td>${med.LastName}</td>
+            <td>${med.Numero}</td>
+            <td>${med.Moradia}</td>
+            <td>${med.Email}</td>
+            <td>
+                <button onclick="editarUsuario(${index})" class="btn">Editar</button>
+                <button onclick="removerUsuario(${index})" class="btn">Excluir</button>
+            </td>
+        </tr>`;
+    });
+}
+ //ADICIONANDO OS USUARIOS NA TABELA E GUARDAR COM O LOCALSTORAGE
+ function adicionarUsuario() {
+    let idUsuario = document.getElementById("idUsuario").value;
+    let FirstName = document.getElementById("FirstName").value;
+    let LastName = document.getElementById("LastName").value;
+    let Numero = document.getElementById("Numero").value;
+    let Moradia = document.getElementById("Moradia").value;
+    let Email = document.getElementById("Email").value;
+    if (id && nome && quantidade && preco) {
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        usuarios.push({idUsuario, FirstName, LastName, Numero, Moradia, Email });
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        usuario();
+
+        //Limpar os campos dos inputs
+        document.getElementById("idUsuario").value="";
+        document.getElementById("FirstName").value="";
+        document.getElementById("LastName").value="";
+        document.getElementById("Numero").value="";
+        document.getElementById("Moradia").value="";
+        document.getElementById("Email").value="";
+    }
+}
+ //REMOVENDO OS USUARIOS NA TABELA
+function removerUsuario(index) {
+    let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+    usuarios.splice(index, 1);
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    usuario();
+}
+ //EDITANDO OS USUARIOS NA TABELA E APLICAR NOVAMENTE O LOCALSTORAGE
+function editarMedicamento(index) {
+    let usuarios = JSON.parse(localStorage.getItem("usuarios"));
+    let novoIdUsuario = prompt("Novo Id:", usuarios[index].idUsuario);
+    let novoFisrtName = prompt("Novo Nome:", usuarios[index].FirstName);
+    let novoLastName = prompt("Nova Sobrenome:", usuarios[index].LastName);
+    let novoNumero = prompt("Novo Numero:", usuarios[index].Numero);
+    let novaMoradia = prompt("Nova Moradia:", usuarios[index].Moradia);
+    let novoEmail = prompt("Novo Email:", usuarios[index].Email);
+    if (novoId && novoNome && novaQuantidade && novo) {
+        usuarios[index] = {idUsuario: novoIdUsuario, FirstName: novoFisrtName, LastName: novoLastName, Numero: novoNumero, Moradia:novaMoradia, Email:novoEmail};
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        usuario();
+    }
+};
+
+// EDITAR CAMPO DOS FORNECEDORES
+function fornecedor(){
+    document.getElementById('medicamento1').style="display: none;";
+    document.getElementById('usuario1').style="display: none;";
+    document.getElementById('fornecedor1').style="display: block;";
+    document.getElementById('cliente1').style="display: none;";
+    document.getElementById('Mains').style="display: none;";
+};
+
+// EDITAR CAMPO DOS CLIENTES
+function cliente(){
+    document.getElementById('medicamento1').style="display: none;";
+    document.getElementById('usuario1').style="display: none;";
+    document.getElementById('fornecedor1').style="display: none;";
+    document.getElementById('cliente1').style="display: block;";
+    document.getElementById('Mains').style="display: none;";
+}
+    </script>
+    <script>
+        function gerarF(){
+    document.getElementById('dados').style.display="none";
+    document.getElementById('gerarfatura').style.display="block";
+
+    document.getElementById('recibo_eminente').innerHTML=document.getElementById('eminente').value;
+    document.getElementById('recibo_comprador').innerHTML=document.getElementById('comprador').value;
+    document.getElementById('recibo_produte').innerHTML=document.getElementById('produte').value;
+    document.getElementById('recibo_quantite').innerHTML=document.getElementById('quantite').value;
+    document.getElementById('recibo_valor').innerHTML=document.getElementById('valor').value + "Kz";
+    document.getElementById('recibo_data').innerHTML=dataAtual();
+
+    //LIMPANDO OS CAMPOS
+    document.getElementById('eminente').value="";
+    document.getElementById('comprador').value="";
+    document.getElementById('produte').value="";
+    document.getElementById('quantite').value="";
+    document.getElementById('valor').value="";
+};
+function dataAtual(){
+    let data=new Date();
+    return data.getDate + "/" + data.getMonth + "/" + data.getFullYear;
+};
+    </script>
+
+</body>
+</html>

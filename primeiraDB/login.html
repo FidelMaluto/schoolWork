@@ -1,0 +1,73 @@
+<!-- <?php
+   
+    if(isset($_POST['submit'])){
+        print_r($_POST['email']);
+        print_r('<br>');
+        print_r($_POST['senha']);
+    }
+   
+    include_once('config.php');
+
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+
+    $enviar = mysqli_query($conexao, "INSERT INTO utilizadores(email, senha) VALUES ('$email', '$senha')");
+
+?> 
+  -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexão com BD</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+        .login-container{
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0px 0px 10px #ccc;
+            text-align: center;
+        }
+        input{
+            width: 92%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button{
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: .2rem 0 0 ;
+        }
+        button:hover{
+            background: #27772a;
+        }
+        a{
+            color: #0a50d3ee;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="login.html" method="POST">
+            <input type="email" name="email" placeholder="E-mail">
+            <input type="password" name="senha" placeholder="Senha">
+            <button type="submit" name="submit">Entrar</button>
+        </form>
+    </div>
+</body>
+<script>
+   
+</script>
+</html>

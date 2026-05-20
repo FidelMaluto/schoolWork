@@ -1,0 +1,316 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0.7;
+}
+body { 
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+header{
+    padding: 10px;
+    background-color: #4CAF50;
+    border-bottom: 1px solid #f4f4f4;
+    display: flex;
+}
+header h2{
+    text-align: center;
+}
+.Bars1{
+    position: absolute;
+    right: 3.5%;
+}
+.Bars{
+    margin: 0px 33px;
+}
+i{
+    font-size: 30px;
+    cursor: pointer;
+}
+.dados{
+    background-color: white;
+    border: 0px 0px 0px 10px #ccc;
+    width: 420px;
+    padding: 10px;
+    margin: 10px auto;
+}
+.dados input{
+    margin: 10px 0;
+    width: 92%;
+    padding: 10px;
+    font-size: 14px;
+    background: #c7bfbf;
+    margin-left: 2.4vh;
+}
+.dados button{
+    width: 92%;
+    background: #27772a;
+    cursor: pointer;
+    padding: 10px;
+    border: none;
+    font-size: 19px;
+    margin-left: 2.4vh;
+}
+.dados label{
+    margin-left: 2.4vh;
+}
+.dados h2{
+    text-align: center;
+    font-size: 20pt;
+    color: #333;
+}
+.gerarfatura{
+    background-color: white;
+    border: 0px 0px 0px 10px #ccc;
+    width: 420px;
+    padding: 10px;
+    margin: 10px auto;
+}
+.gerarfatura label{
+    display: flex;
+    margin-inline: 10px;
+    margin: 7px;
+    font-size: larger;
+    color: #333;
+}
+.gerarfatura h2{
+    margin-inline: 10px;
+    font-size: 20pt;
+    color: #333;
+    text-align: center;
+}
+.gerarfatura h3{
+    margin-inline: 10px;
+    color: #333;
+}
+.gerarfatura h5{
+    margin-inline: 10px;
+    background: linear-gradient(to right, #003, #009);
+    background-clip: text;
+    color: transparent;
+    text-align: center;
+    font-style: italic;
+}
+/*.container1{
+    max-width: 800px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}*/
+.table{
+    width: 600px;
+    text-align: center;
+    margin: 10px auto;
+}
+.total{
+    left: 85%;
+    position: absolute;
+    background: white;
+    display: block;
+}
+.total h3{
+    margin: 10px;
+}
+.total button{
+    margin: 0px 0px 5px 55px;
+    cursor: pointer; 
+    padding: 10px; 
+    margin: 3;
+    border: none;
+    background: #4CAF50;
+    color: white;
+}
+button i{
+    font-size: 19px;
+    color: #181616da;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px;
+}
+.main{
+    display: flex;
+}
+.container { 
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container2{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container3{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container4{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container5{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container6{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container7{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.container8{
+    text-align: center;
+    width: 90%; 
+    margin: 0 .7%;
+    background-color: #f4f4f4;
+    flex: 33;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.nav{
+    height: 500px;
+    min-width: 210px;
+}
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+}
+th, td {
+    text-align: left; 
+    padding: .5rem;
+    margin: 3px;
+    border: 1px solid #4CAF50;  
+}
+th { 
+    background: #27772a; 
+    color: white; 
+}
+.container thead{
+    position: sticky;
+    top: 40px;
+    background-color: white;
+    z-index: 10;
+}
+.fix{
+    position: sticky;
+    top: 0;
+    background: #f4f4f4;
+    z-index: 20;
+    padding: 10px;
+    border-bottom: 2px #4CAF50;
+}
+.btn { 
+    cursor: pointer; 
+    padding: 10px; 
+    margin: 3;
+    border: none;
+    background: #4CAF50;
+    color: white;
+}
+input{
+    margin: 10px;
+    padding: 10px;
+    border: none;
+}
+select{
+    margin: 10px;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+select option{
+    cursor: pointer;
+}
+.funcionalidades{
+    text-align: center;
+    background: #cecbcb;
+    border-right: 2px solid #4CAF50;
+    border-left: 2px solid #4CAF50;
+    border-bottom: 2px solid #4CAF50;
+    width: 210px;
+    height: 82vh;
+    flex: 6;
+}
+.funcionalidades h2{
+    border-bottom: 1px solid #4CAF50;
+}
+.funcionalidades button{
+    display: inline-block;
+    list-style: none;
+    color: #000;
+    width: 200px;
+    margin: 3px;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    border: none;
+}
+.funcionalidades button:hover{
+    background-color: #ddd;
+}
+
+.assistente{
+    background-color: #333;
+    width: 54vh;
+    height: 60vh;
+    position: absolute;
+    left: 72.4%;
+    text-align: center;
+}
+.assistente .pergunta{
+    font-size: 16pt;
+    margin: 10px;
+    color: whitesmoke;
+}
+.assistente input[type="text"]{
+    width: 92%;
+    padding: 10px;
+    margin: 10px 0;
+}
+.assistente button{
+    width: 92%;
+    background: #27772a;
+    cursor: pointer;
+    padding: 10px;
+    border: none;
+    font-size: 19px;
+}

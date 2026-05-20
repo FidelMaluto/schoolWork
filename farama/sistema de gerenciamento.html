@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmácia - Vitória</title>
+    <link rel="stylesheet" href="gerencia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer">
+    <script src="gerenciado.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="images.png" width="80px">
+        <div class="Bars" ><i class="fa-solid fa-bars" onclick="Bars()" id="bars"></i></div>
+        <h1>Farmácia - Vitória</h1>
+        <div class="Bars1"><i class="fa-solid fa-cog"></i>
+        <i class="fa-solid fa-info-circle" onclick="assistir()"></i>
+        
+    </div>
+    </header>
+
+    <section>
+        <nav>
+          <!---->
+          <div class="contAss" style="display: none;" id="assistir">
+            <button class="abre"></button>
+            <div class="assistente" id="assistente1">
+                <h2>Assistente</h2>
+                <hr>
+                <div class="pergunta">
+                    <div class="resposta" id="respostaDiv">
+                        <!--Suas dúvidas aparecerão aqui!-->
+                    </div><br><br><br><br><br><br><br>
+                    <label for="perguntaInput">O que desejas saber!</label><br>
+                    <input type="text" id="perguntaInput">
+                    <button onclick="responderQuest()">Perguntar</button>
+                </div>
+            </div>
+          </div>
+
+          <div class="container1" style="display: block;">
+            <div class="total" id="total">
+                <h3>Total Geral: Kz$ <span id="grand-total">0.00</span></h3>
+                <button onclick="gerarF()">Emitir Fatura</button>
+            </div>
+            <nav class="dados" id="dados">
+            <h2>Recibo de Fatura</h2>
+            <hr>
+            <input type="text" id="item-name" name="text" placeholder="Produto" />
+            <input type="number" id="item-quantity" placeholder="Quantidade" />
+            <input type="number" id="item-price" placeholder="Preço (Kz$)" />
+            <button id="add-button">Adicionar Produto</button>
+            </nav>
+            <table id="invoice-table" class="table">
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Quantidade</th>
+                  <th>Preço Unitário</th>
+                  <th>Total</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </nav>
+          <!---->
+          <nav class="gerarfatura" style="display: none;" id="gerarfatura">
+            <h2>---- Farmácia Turma B ----</h2>
+            <hr style="margin-top: -2vh;">
+            <h3>Emitente --- <span id="recibo_eminente"></span></h3>
+            <label for="#">Comprador:<span id="recibo_comprador"></span></label>
+            <label for="#">Produto:<span id="recibo_produte"></span></label>
+            <label for="#">Quantidade:<span id="recibo_quantite"></span></label>
+            <label for="#">Preço:<span id="recibo_valor"></span></label>
+            <label for="data">Data:<span id="recibo_data"></span></label>
+            <label for="#">Total:<span id="grand-total">0.00</span></label>
+            <hr>
+            <h5>FE SERVICES TECHNOLOGIES</h5>
+        </nav>
+        <nav class="main">
+        <nav class=" nav funcionalidades" style="display: none;" id="modulos">
+            <h2>Módulos</h2>
+            <button class="btn1" onclick="medicamento()" id="medicamento"><i class="fa-solid fa-medkit"></i>Medicamentos</button>
+            <button class="btn1" onclick="fornecedor()" id="fornecedor"><i class="fa-solid fa-truck"></i>Fornecedores</button>
+            <button class="btn1" onclick="venda()" id="venda"><i class="fa-solid fa-shopping-cart"></i>Vendas</button>
+            <button class="btn1" onclick="Ivendido()" id="Ivendido"><i class="fa-solid fa-box"></i>Itens Vendidos</button>
+            <button class="btn1" onclick="cliente()" id="cliente"><i class="fa-solid fa-users"></i>Clientes</button>
+            <button class="btn1" onclick="usuario()" id="usuario"><i class="fa-solid fa-user-shield"></i>Usuarios</button> 
+            <button class="btn1" onclick="compra()"id="compra"><i class="fa-solid fa-shopping-basket"></i>Compras</button>  
+            <button class="btn1" onclick="Icomprado()" id="Icomprado"><i class="fa-solid fa-box-open"></i>Itens Comprados</button> 
+           
+        </nav>
+        <nav class=" nav container" id="medicamento1" style="display: none;">
+            <div class="fix">
+            <h2>Cadastro de Medicamentos</h2>
+            <input type="number" id="id" name="id" placeholder="Id do medicamento" required>
+            <input type="text" id="nome" name="text" placeholder="Nome do Medicamento" required>
+            <input type="number" id="quantidade" name="number" placeholder="Quantidade" required>
+            <input type="number" id="preco" name="number" placeholder="Preço" required>
+            <button onclick="adicionarMedicamento()" class="btn">Adicionar</button>
+        </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nome</th>
+                        <th>Quantidade</th>
+                        <th>Preço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaMedicamentos"></tbody>
+            </table>
+        </nav>
+    <nav class="nav container2" style="display: none;" id="usuario1">
+        <h2>Cadastrar novo Usuario</h2>
+        <input type="number" id="idUsuario" name="number" placeholder="Id do medicamento" required>
+        <input type="text" id="FirstName" name="text" placeholder="Primeiro Nome" required>
+        <input type="text" id="LastName" name="text" placeholder="Ultimo Nome" required>
+        <input type="number" id="Numero" name="number" placeholder="Contacto" required>
+        <input type="text" id="Moradia" name="text" placeholder="Moradia" required>
+        <input type="email" id="Email" name="email" placeholder="E-mail" required>
+        <button onclick="adicionarUsuario()" class="btn">Adicionar</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Primeiro Nome</th>
+                    <th>Ultimo Nome</th>
+                    <th>Contacto</th>
+                    <th>Moradia</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaUsuario"></tbody>
+        </table>
+    </nav>
+    <nav class="nav container3" style="display: none;" id="fornecedor1">
+        <h2>Cadastrar novo Fornecedor</h2>
+        <input type="number" id="idFornecedor" name="number" placeholder="Id do fornecedor" required>
+        <input type="text" id="ForneName" name="text" placeholder="Primeiro Nome" required>
+        <input type="text" id="ForneNameLast" name="text" placeholder="Ultimo Nome" required>
+        <input type="number" id="ForneContact" name="number" placeholder="Contacto" required>
+        <input type="text" id="ForneLocal" name="text" placeholder="Localização" required>
+        <input type="email" id="ForneEmail" name="email" placeholder="E-mail" required>
+        <button onclick="adicionarForne()" class="btn">Adicionar</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Primeiro Nome</th>
+                    <th>Ultimo Nome</th>
+                    <th>Contacto</th>
+                    <th>Localização</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaFornecedore"></tbody>
+        </table>
+    </nav>
+    <nav class="nav container4" style="display: none;" id="cliente1">
+        <h2>Cadastrar novo Cliente</h2>
+        <input type="number" id="idCliente" name="number" placeholder="Id do cliente" required>
+        <input type="text" id="ClientName" name="text" placeholder="Primeiro Nome" required>
+        <input type="text" id="ClientName" name="text" placeholder="Ultimo Nome" required>
+        <input type="number" id="ClientNumero" name="number" placeholder="Contacto" required>
+        <select name="text" type="text" id="ClientCaract">
+            <option value="">Característica</option>
+            <option value="">Trabalhador</option>
+            <option value="">Doctor</option>
+            <option value="">Cidadão normal</option>
+            <option value="">Estudante</option>
+        </select>
+        <input type="email" id="ClientEmail" name="email" placeholder="E-mail" required>
+        <button onclick="adicionarCliente()" class="btn">Adicionar</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Primeiro Nome</th>
+                    <th>Ultimo Nome</th>
+                    <th>Contacto</th>
+                    <th>Característica</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaCliente"></tbody>
+        </table>
+    </nav>
+</nav>
+</section>
+    
+</body>
+</html>
